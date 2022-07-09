@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.32014.148
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OcrTools", "OcrTools\OcrTools.csproj", "{880D0760-E079-4546-B905-B41FD665F157}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TextOcr.WPF", "TextOcr.WPF\TextOcr.WPF.csproj", "{C0C3CFC8-BDED-4DAB-AE51-41C2735B54BE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{880D0760-E079-4546-B905-B41FD665F157}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{880D0760-E079-4546-B905-B41FD665F157}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{880D0760-E079-4546-B905-B41FD665F157}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0C3CFC8-BDED-4DAB-AE51-41C2735B54BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0C3CFC8-BDED-4DAB-AE51-41C2735B54BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0C3CFC8-BDED-4DAB-AE51-41C2735B54BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0C3CFC8-BDED-4DAB-AE51-41C2735B54BE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -34,7 +34,10 @@
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
+            this.btnWpf = new System.Windows.Forms.Button();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
@@ -43,7 +46,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(94, 29);
             this.button1.TabIndex = 0;
-            this.button1.Text = "截图";
+            this.button1.Text = "截图识别";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -52,7 +55,7 @@
             this.textBox1.Location = new System.Drawing.Point(12, 64);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
-            this.textBox1.ScrollBars = System.Windows.Forms.ScrollBars.Horizontal;
+            this.textBox1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.textBox1.Size = new System.Drawing.Size(488, 250);
             this.textBox1.TabIndex = 1;
             // 
@@ -74,20 +77,41 @@
             this.notifyIcon1.Visible = true;
             this.notifyIcon1.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.notifyIcon1_MouseDoubleClick);
             // 
+            // btnWpf
+            // 
+            this.btnWpf.Location = new System.Drawing.Point(306, 12);
+            this.btnWpf.Name = "btnWpf";
+            this.btnWpf.Size = new System.Drawing.Size(94, 29);
+            this.btnWpf.TabIndex = 3;
+            this.btnWpf.Text = "截图保存";
+            this.btnWpf.UseVisualStyleBackColor = true;
+            this.btnWpf.Click += new System.EventHandler(this.btnWpf_Click);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Location = new System.Drawing.Point(12, 334);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(488, 305);
+            this.pictureBox2.TabIndex = 4;
+            this.pictureBox2.TabStop = false;
+            // 
             // formMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(512, 326);
+            this.ClientSize = new System.Drawing.Size(511, 650);
+            this.Controls.Add(this.pictureBox2);
+            this.Controls.Add(this.btnWpf);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.button1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.KeyPreview = true;
             this.Name = "formMain";
-            this.Text = "formMain";
+            this.Text = "文本识别";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.formMain_KeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -99,5 +123,7 @@
         private TextBox textBox1;
         private PictureBox pictureBox1;
         private NotifyIcon notifyIcon1;
+        private Button btnWpf;
+        private PictureBox pictureBox2;
     }
 }

@@ -4,11 +4,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TextOcr.WPF;
 
 namespace OcrTools
 {
@@ -16,11 +18,11 @@ namespace OcrTools
     {
         // 声明一个返回结束信息给主线程的委托
         public delegate void SendEndMessage(string mes);
-        public SendEndMessage sendEndMes;
+        public SendEndMessage? sendEndMes = null;
 
         PaddleOCREngine engine = new PaddleOCREngine(null, new OCRParameter());
-        Bitmap image;
-        public static formMain pcurrentWin;
+        Bitmap? image = null;
+        public static formMain? pcurrentWin = null;
         public formMain()
         {
             InitializeComponent();
@@ -33,8 +35,7 @@ namespace OcrTools
             this.notifyIcon1.Visible = true;//在通知区显示Form的Icon
             this.WindowState = FormWindowState.Minimized;
             this.Visible = false;
-            this.ShowInTaskbar = false;//使Form不在任务栏上显示
-
+            this.ShowInTaskbar = false;//使Form不在任务栏上显示 
         }
 
         public void Snap(int x, int y, int width, int height)
@@ -44,9 +45,9 @@ namespace OcrTools
                 image = new Bitmap(width, height);
                 Graphics g = Graphics.FromImage(image);
                 g.CopyFromScreen(x, y, 0, 0, new System.Drawing.Size(width, height));
-
                 var ocrResult = engine.DetectText(image);
 
+                pictureBox2.Image = image;
                 if (ocrResult != null)
                 {
                     textBox1.Text = string.Join("\r\n",ocrResult.TextBlocks.Select(o=>o.Text));
@@ -75,6 +76,8 @@ namespace OcrTools
             if ( e.KeyCode == Keys.F3)
             {
                 ShowOcrText();
+                this.Visible = true;
+                this.WindowState = FormWindowState.Normal;
             }
         }
 
@@ -102,6 +105,23 @@ namespace OcrTools
                 }
             }
             base.WndProc(ref m);
+        }
+
+        private void btnWpf_Click(object sender, EventArgs e)
+        {
+            var wpfMainWindow = new MainWindow();
+            wpfMainWindow.ShowDialog();
+            SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "Png Files|*.png";
+            if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                wpfMainWindow.bitmap.Save(dialog.FileName, ImageFormat.Png);
+            }
+            //var ocrResult = engine.DetectText(wpfMainWindow.bitmap); 
+            //if (ocrResult != null)
+            //{
+            //    textBox1.Text = string.Join("\r\n", ocrResult.TextBlocks.Select(o => o.Text));
+            //}
         }
     }
 
