@@ -53,7 +53,10 @@ namespace OcrTools
                     textBox1.Text = string.Join("\r\n",ocrResult.TextBlocks.Select(o=>o.Text));
                 }
             }
-            catch { }
+            catch (Exception e)
+            {
+                MessageBox.Show("识别出错:" + e.Message);
+            }
             pictureBox1.Hide();
             //sendEndMes("处理结束");
         }
